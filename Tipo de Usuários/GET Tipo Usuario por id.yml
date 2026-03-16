@@ -1,0 +1,18 @@
+info:
+  name: GET Tipo Usuario por id
+  type: http
+  seq: 1
+
+http:
+  method: get
+  url: "{{baseUrl}}/tipos-usuario/4"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

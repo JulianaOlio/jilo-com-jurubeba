@@ -1,0 +1,18 @@
+info:
+  name: GET Health
+  type: http
+  seq: 2
+
+http:
+  method: get
+  url: "{{baseUrl}}/v1/health"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

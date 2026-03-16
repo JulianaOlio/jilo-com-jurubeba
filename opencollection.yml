@@ -1,0 +1,19 @@
+opencollection: 1.0.0
+
+info:
+  name: Jilo com Jurubeba - API
+
+request:
+  variables:
+    - name: baseUrl
+      value: http://localhost:8080
+
+docs:
+  content: Collection para autenticação JWT e acesso aos endpoints protegidos
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

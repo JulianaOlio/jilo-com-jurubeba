@@ -1,0 +1,31 @@
+info:
+  name: PUT Usuarios
+  type: http
+  seq: 1
+
+http:
+  method: put
+  url: "{{baseUrl}}/usuarios/3"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "id": 3,
+        "nome": "Usuario Atualizado",
+        "cpf": "12345656432",
+        "email": "usuario.teste_0@jilo.com",
+        "telefone": "11888887777",
+        "tipoUsuarioId": 3
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

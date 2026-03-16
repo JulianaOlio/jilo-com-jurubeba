@@ -1,0 +1,31 @@
+info:
+  name: POST Restaurante t
+  type: http
+  seq: 1
+
+http:
+  method: post
+  url: http://localhost:8080/restaurantes/1/cardapio
+  headers:
+    - name: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJtYXN0ZXJAamlsby5jb20iLCJpYXQiOjE3NzMxMDM1ODYsImV4cCI6MTc3MzExMDc4Nn0.zADp0YteDvhsSHyIamsen1mjKcigm5eBi4C8bwuejTc
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nome": "Sobremesa da Casa",
+        "descricao": "Pudim",
+        "preco": 14.50,
+        "apenasNoLocal": false,
+        "caminhoFoto": "/imagens/pudim.jpg",
+        "restauranteId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

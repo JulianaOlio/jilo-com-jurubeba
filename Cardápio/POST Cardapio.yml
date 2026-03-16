@@ -1,0 +1,31 @@
+info:
+  name: POST Cardapio
+  type: http
+  seq: 3
+
+http:
+  method: post
+  url: "{{baseUrl}}/cardapios"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nome": "Prato Executivo",
+        "descricao": "Arroz, feijao e carne",
+        "preco": 39.90,
+        "apenasNoLocal": true,
+        "caminhoFoto": "/imagens/prato.jpg",
+        "restauranteId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

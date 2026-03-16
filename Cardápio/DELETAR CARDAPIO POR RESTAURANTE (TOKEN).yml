@@ -1,0 +1,18 @@
+info:
+  name: " DELETAR CARDAPIO POR RESTAURANTE (TOKEN)"
+  type: http
+  seq: 1
+
+http:
+  method: delete
+  url: http://localhost:8080/restaurantes/1/cardapio/1
+  headers:
+    - name: Authorization
+      value: Bearer SEU_TOKEN_AQUI
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

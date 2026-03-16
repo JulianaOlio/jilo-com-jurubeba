@@ -1,0 +1,31 @@
+info:
+  name: PUT Cardapios
+  type: http
+  seq: 6
+
+http:
+  method: put
+  url: "{{baseUrl}}/cardapios/1"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nome": "Prato Executivo Premium",
+        "descricao": "Arroz, feijao, carne e salada",
+        "preco": 49.90,
+        "apenasNoLocal": true,
+        "caminhoFoto": "/imagens/prato-premium.jpg",
+        "restauranteId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,31 @@
+info:
+  name: POST Restaurante
+  type: http
+  seq: 1
+
+http:
+  method: post
+  url: "{{baseUrl}}/restaurantes"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nome": "Bistro Central",
+        "endereco": "Rua A, 100",
+        "typeCozinha": "BRASILEIRA",
+        "horaAbertura": "08:00:00",
+        "horaFechamento": "18:00:00",
+        "donoId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

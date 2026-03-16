@@ -1,0 +1,29 @@
+info:
+  name: POST Usuario publico
+  type: http
+  seq: 1
+
+http:
+  method: post
+  url: "{{baseUrl}}/usuarios"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nome": "Usuario Teste 5",
+        "cpf": "12345678943",
+        "email": "usuario.teste_5@jilo.com",
+        "telefone": "11999999954",
+        "tipoUsuarioId": 4,
+        "senha": "123466"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

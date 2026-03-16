@@ -1,0 +1,31 @@
+info:
+  name: "PUT Atualizar por restaurante "
+  type: http
+  seq: 1
+
+http:
+  method: put
+  url: http://localhost:8080/restaurantes/1/cardapio/1
+  headers:
+    - name: Authorization
+      value: Bearer SEU_TOKEN_AQUI
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nome": "Sobremesa Atualizada",
+        "descricao": "Pudim com calda",
+        "preco": 16.00,
+        "apenasNoLocal": false,
+        "caminhoFoto": "/imagens/pudim2.jpg",
+        "restauranteId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

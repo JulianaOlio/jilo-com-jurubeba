@@ -1,0 +1,32 @@
+info:
+  name: PUT Restaurante
+  type: http
+  seq: 1
+
+http:
+  method: put
+  url: "{{baseUrl}}/restaurantes/1"
+  headers:
+    - name: Authorization
+      value: Bearer {{token}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "id": 1,
+        "nome": "Bistro Central Atualizado",
+        "endereco": "Rua B, 200",
+        "typeCozinha": "ITALIANA",
+        "horaAbertura": "09:00:00",
+        "horaFechamento": "22:00:00",
+        "donoId": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
